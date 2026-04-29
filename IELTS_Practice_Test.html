@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a3a5c">
+<title>IELTS 4-Hour Practice Test</title>
+<style>
+  /* ===== RESET ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #f4f0e8;
+    color: #2a2a2a;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: 80px;
+  }
+
+  /* ===== TYPOGRAPHY ===== */
+  h1, h2, h3 { font-family: 'Georgia', serif; font-weight: 700; }
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: #1a3a5c;
+    color: #f4f0e8;
+    padding: 16px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .header-row { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+  .timer {
+    font-family: 'Courier New', monospace;
+    font-size: 18px;
+    background: #c9a961;
+    color: #1a3a5c;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 700;
+    min-width: 80px;
+    text-align: center;
+  }
+  .timer.warning { background: #e76f51; color: white; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.6; } }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    height: 4px;
+    background: rgba(244, 240, 232, 0.2);
+    margin-top: 12px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #c9a961;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* ===== CONTAINER ===== */
+  .container { max-width: 100%; padding: 20px 18px; }
+
+  /* ===== HOME SCREEN ===== */
+  .hero {
+    text-align: center;
+    padding: 30px 0 20px;
+  }
+  .hero-title {
+    font-size: 28px;
+    color: #1a3a5c;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .hero-subtitle {
+    font-size: 14px;
+    color: #6b6b6b;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  .hero-decoration {
+    width: 50px;
+    height: 2px;
+    background: #c9a961;
+    margin: 0 auto 30px;
+  }
+
+  /* ===== MODULE CARDS ===== */
+  .module-grid { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+  .module-card {
+    background: white;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 2px 6px rgba(26, 58, 92, 0.08);
+    border-left: 4px solid #c9a961;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .module-card:active { transform: scale(0.98); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .module-card.completed { border-left-color: #4a9d6e; }
+  .module-card.completed::after {
+    content: '✓';
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: #4a9d6e;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .module-num {
+    font-size: 11px;
+    color: #c9a961;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .module-title { font-size: 20px; color: #1a3a5c; margin-bottom: 6px; }
+  .module-meta { font-size: 13px; color: #6b6b6b; margin-bottom: 8px; }
+  .module-desc { font-size: 14px; color: #4a4a4a; line-height: 1.5; }
+
+  /* ===== INFO BOX ===== */
+  .info-box {
+    background: #fff8e7;
+    border: 1px solid #e8d5a0;
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #5a4a1a;
+  }
+  .info-box strong { color: #1a3a5c; }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-block;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    text-align: center;
+    font-family: inherit;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+  .btn-primary { background: #1a3a5c; color: white; }
+  .btn-primary:active { background: #0f2540; }
+  .btn-secondary { background: white; color: #1a3a5c; border: 2px solid #1a3a5c; }
+  .btn-secondary:active { background: #f0e8d8; }
+  .btn-accent { background: #c9a961; color: #1a3a5c; }
+  .btn-accent:active { background: #b59550; }
+  .btn-success { background: #4a9d6e; color: white; }
+  .btn-success:active { background: #3a7d5a; }
+  .btn-row { display: flex; gap: 10px; margin-top: 16px; }
+  .btn-row .btn { flex: 1; }
+
+  /* ===== TEST SCREEN ===== */
+  .test-header {
+    background: white;
+    padding: 16px 18px;
+    border-bottom: 2px solid #1a3a5c;
+    margin-bottom: 16px;
+  }
+  .test-section-name {
+    font-size: 11px;
+    color: #c9a961;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .test-title { font-size: 22px; color: #1a3a5c; margin-top: 4px; }
+
+  .question-block {
+    background: white;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .question-num {
+    display: inline-block;
+    background: #1a3a5c;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: 700;
+    margin-right: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+  }
+  .question-text {
+    font-size: 16px;
+    color: #2a2a2a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: flex-start;
+  }
+  .question-text-content { flex: 1; padding-top: 3px; }
+
+  /* ===== INPUTS ===== */
+  .text-input, .text-area {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #d4cdb8;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #faf7f0;
+    color: #2a2a2a;
+  }
+  .text-input:focus, .text-area:focus {
+    outline: none;
+    border-color: #c9a961;
+    background: white;
+  }
+  .text-area { min-height: 200px; resize: vertical; line-height: 1.6; }
+
+  /* ===== RADIO/CHECKBOX OPTIONS ===== */
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 14px;
+    background: #faf7f0;
+    border: 2px solid #d4cdb8;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .option:active { background: #f0e8d8; }
+  .option.selected { background: #1a3a5c; border-color: #1a3a5c; color: white; }
+  .option input { margin-right: 12px; margin-top: 4px; flex-shrink: 0; }
+  .option-text { flex: 1; font-size: 15px; line-height: 1.5; }
+
+  /* ===== READING PASSAGE ===== */
+  .passage {
+    background: #faf7f0;
+    border-left: 3px solid #c9a961;
+    padding: 16px;
+    margin-bottom: 18px;
+    border-radius: 4px;
+    font-size: 15px;
+    line-height: 1.75;
+    max-height: 380px;
+    overflow-y: auto;
+  }
+  .passage h3 { font-size: 17px; color: #1a3a5c; margin-bottom: 10px; }
+  .passage p { margin-bottom: 12px; }
+
+  /* ===== AUDIO PLAYER (LISTENING) ===== */
+  .audio-player {
+    background: linear-gradient(135deg, #1a3a5c 0%, #2c5a8e 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .audio-status {
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c9a961;
+    margin-bottom: 8px;
+  }
+  .audio-controls { display: flex; gap: 10px; margin-top: 14px; justify-content: center; }
+  .audio-btn {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid #c9a961;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .audio-btn:active { transform: scale(0.92); }
+  .audio-btn.play { background: #c9a961; color: #1a3a5c; }
+  .audio-progress {
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+    margin-top: 14px;
+    overflow: hidden;
+  }
+  .audio-progress-fill { height: 100%; background: #c9a961; width: 0%; transition: width 0.3s; }
+  .audio-script-toggle {
+    background: transparent;
+    color: #c9a961;
+    border: 1px solid #c9a961;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .audio-script {
+    display: none;
+    background: rgba(0,0,0,0.2);
+    padding: 12px;
+    border-radius: 4px;
+    margin-top: 12px;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.6;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  .audio-script.show { display: block; }
+
+  /* ===== SPEAKING ===== */
+  .speaking-prompt {
+    background: white;
+    border-left: 4px solid #c9a961;
+    padding: 18px;
+    margin-bottom: 18px;
+    border-radius: 4px;
+  }
+  .speaking-part-label {
+    display: inline-block;
+    background: #1a3a5c;
+    color: white;
+    padding: 4px 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .speaking-question {
+    font-size: 17px;
+    color: #2a2a2a;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .speaking-cue-card {
+    background: #fff8e7;
+    border: 1px dashed #c9a961;
+    padding: 16px;
+    border-radius: 6px;
+    margin: 12px 0;
+    font-size: 15px;
+  }
+  .speaking-cue-card ul { padding-left: 20px; margin-top: 8px; }
+  .speaking-cue-card li { margin-bottom: 4px; }
+  .mic-btn {
+    background: #e76f51;
+    color: white;
+    border: none;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    font-size: 32px;
+    cursor: pointer;
+    margin: 16px auto;
+    display: block;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(231, 111, 81, 0.3);
+  }
+  .mic-btn.recording { background: #d63031; animation: micPulse 1.2s infinite; }
+  @keyframes micPulse {
+    0%, 100% { box-shadow: 0 4px 12px rgba(231, 111, 81, 0.3); }
+    50% { box-shadow: 0 4px 24px rgba(231, 111, 81, 0.7); }
+  }
+  .mic-btn:active { transform: scale(0.92); }
+  .mic-status { text-align: center; font-size: 13px; color: #6b6b6b; margin-top: 4px; }
+  .transcript {
+    background: #faf7f0;
+    border: 1px solid #d4cdb8;
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 12px;
+    min-height: 60px;
+    font-size: 14px;
+    color: #2a2a2a;
+    line-height: 1.5;
+    display: none;
+  }
+  .transcript.show { display: block; }
+
+  /* ===== WRITING ===== */
+  .writing-task {
+    background: #fff8e7;
+    border-left: 4px solid #c9a961;
+    padding: 16px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .word-counter {
+    text-align: right;
+    font-size: 13px;
+    color: #6b6b6b;
+    margin-top: 6px;
+    font-family: 'Courier New', monospace;
+  }
+  .word-counter.low { color: #e76f51; }
+  .word-counter.good { color: #4a9d6e; }
+
+  /* ===== RESULTS ===== */
+  .score-card {
+    background: linear-gradient(135deg, #1a3a5c 0%, #2c5a8e 100%);
+    color: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .score-big {
+    font-size: 60px;
+    font-weight: 700;
+    color: #c9a961;
+    line-height: 1;
+    font-family: 'Georgia', serif;
+  }
+  .score-label { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; }
+  .score-out-of { font-size: 14px; margin-top: 4px; opacity: 0.8; }
+
+  .review-item {
+    background: white;
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border-left: 3px solid #4a9d6e;
+  }
+  .review-item.wrong { border-left-color: #e76f51; }
+  .review-q { font-size: 14px; color: #4a4a4a; margin-bottom: 6px; }
+  .review-answer { font-size: 14px; }
+  .review-correct { color: #4a9d6e; font-weight: 600; }
+  .review-wrong { color: #e76f51; text-decoration: line-through; }
+
+  /* ===== UTILITIES ===== */
+  .hidden { display: none !important; }
+  .center { text-align: center; }
+  .mt-20 { margin-top: 20px; }
+  .mb-20 { margin-bottom: 20px; }
+  .small { font-size: 13px; color: #6b6b6b; }
+  .tag {
+    display: inline-block;
+    background: #1a3a5c;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-right: 6px;
+    text-transform: uppercase;
+  }
+  .tag.gold { background: #c9a961; color: #1a3a5c; }
+
+  /* ===== INSTRUCTIONS PANEL ===== */
+  .instructions {
+    background: #fff8e7;
+    border: 1px solid #e8d5a0;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  .instructions h3 { color: #1a3a5c; font-size: 18px; margin-bottom: 10px; }
+  .instructions ul { padding-left: 20px; margin-top: 8px; }
+  .instructions li { margin-bottom: 6px; font-size: 14px; }
+
+  /* ===== NAV ===== */
+  .nav-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 12px 18px;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 10px;
+    z-index: 50;
+  }
+  .nav-bottom .btn { flex: 1; padding: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <div class="header-row">
+    <div class="logo">IELTS PRACTICE</div>
+    <div class="timer" id="globalTimer">--:--</div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<!-- ===== HOME SCREEN ===== -->
+<div id="screen-home" class="container">
+  <div class="hero">
+    <h1 class="hero-title">4-Hour IELTS Practice Test</h1>
+    <div class="hero-subtitle">Listening · Reading · Writing · Speaking</div>
+    <div class="hero-decoration"></div>
+  </div>
+
+  <div class="info-box">
+    <strong>Welcome.</strong> This is a complete IELTS practice test designed for your Android phone. You will complete 4 modules covering all skills tested in the real IELTS exam. Total time: <strong>approximately 4 hours</strong>. You can take breaks between modules.
+  </div>
+
+  <div class="instructions">
+    <h3>Before you begin</h3>
+    <ul>
+      <li>Find a quiet place with good Wi-Fi or mobile data.</li>
+      <li>Keep earphones ready for the Listening and Speaking modules.</li>
+      <li>Have a pen and paper for taking notes.</li>
+      <li>Allow microphone access when prompted (Speaking module).</li>
+      <li>Do NOT close the browser tab — your answers stay only in this session.</li>
+    </ul>
+  </div>
+
+  <div class="module-grid">
+    <div class="module-card" id="card-listening" onclick="startModule('listening')">
+      <div class="module-num">Module 1 · 60 minutes</div>
+      <div class="module-title">Listening</div>
+      <div class="module-meta">4 sections · 40 questions</div>
+      <div class="module-desc">Listen to recordings of native English speakers. Answer questions about conversations, monologues, and academic discussions.</div>
+    </div>
+
+    <div class="module-card" id="card-reading" onclick="startModule('reading')">
+      <div class="module-num">Module 2 · 60 minutes</div>
+      <div class="module-title">Reading</div>
+      <div class="module-meta">3 passages · 40 questions</div>
+      <div class="module-desc">Read three passages and answer multiple-choice, true/false, and gap-fill questions. Tests comprehension, skimming, and detail.</div>
+    </div>
+
+    <div class="module-card" id="card-writing" onclick="startModule('writing')">
+      <div class="module-num">Module 3 · 60 minutes</div>
+      <div class="module-title">Writing</div>
+      <div class="module-meta">2 tasks · Task 1 (150 words) + Task 2 (250 words)</div>
+      <div class="module-desc">Task 1 — describe a chart or graph. Task 2 — write an essay responding to a point of view or argument.</div>
+    </div>
+
+    <div class="module-card" id="card-speaking" onclick="startModule('speaking')">
+      <div class="module-num">Module 4 · 45 minutes</div>
+      <div class="module-title">Speaking</div>
+      <div class="module-meta">3 parts · self-recorded practice</div>
+      <div class="module-desc">Use your phone's microphone to answer interview questions, deliver a 2-minute talk, and discuss abstract topics.</div>
+    </div>
+  </div>
+
+  <div id="overallProgress" class="info-box hidden">
+    <strong>Your progress:</strong> <span id="completedCount">0</span> of 4 modules complete.
+  </div>
+
+  <div class="center small mt-20">
+    Built for Android · Works in Chrome browser · No login required
+  </div>
+</div>
+
+<!-- ===== TEST SCREEN (dynamically populated) ===== -->
+<div id="screen-test" class="hidden">
+  <div class="test-header">
+    <div class="test-section-name" id="testSectionName">MODULE</div>
+    <div class="test-title" id="testTitle">Title</div>
+  </div>
+  <div class="container" id="testBody"></div>
+  <div class="nav-bottom">
+    <button class="btn btn-secondary" onclick="exitToHome()">Save & Exit</button>
+    <button class="btn btn-primary" id="submitBtn" onclick="submitModule()">Submit Module</button>
+  </div>
+</div>
+
+<!-- ===== RESULTS SCREEN (dynamically populated) ===== -->
+<div id="screen-results" class="hidden">
+  <div class="container" id="resultsBody"></div>
+</div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  currentModule: null,
+  answers: { listening: {}, reading: {}, writing: {}, speaking: {} },
+  completed: { listening: false, reading: false, writing: false, speaking: false },
+  scores: { listening: null, reading: null, writing: null, speaking: null },
+  timerInterval: null,
+  timerSeconds: 0,
+  audioPlaying: false,
+  speechUtterance: null,
+  speechIndex: 0,
+  recognition: null,
+  isRecording: false
+};
+
+// ============================================================
+// LISTENING MODULE DATA
+// ============================================================
+const listeningData = {
+  sections: [
+    {
+      title: "Section 1: Hotel Booking Conversation",
+      script: "Reception: Good afternoon, Greenfield Hotel, how can I help you? Caller: Hello, I'd like to book a room for next weekend, please. Reception: Certainly. May I have your name? Caller: Yes, it's Sarah Mitchell. That's M-I-T-C-H-E-L-L. Reception: Thank you, Ms. Mitchell. And which dates? Caller: I'd like to check in on Friday the 15th of June and check out on Sunday the 17th. Reception: That's two nights. We have a double room available at 95 pounds per night, or a deluxe suite at 140 pounds. Caller: I'll take the double room, please. Reception: Will you be paying by card? Caller: Yes, by Visa. Reception: I'll need to take a 50 pound deposit to secure the booking. Caller: That's fine. Also, do you have parking? Reception: Yes, free parking is available, but you'll need to register your vehicle on arrival. Caller: My car is a blue Toyota, registration K-N-1-2-X-Y-Z.",
+      questions: [
+        { num: 1, type: 'fill', text: "The caller's name is Sarah ______.", answer: "Mitchell", clue: "M-I-T-C-H-E-L-L" },
+        { num: 2, type: 'fill', text: "Check-in date: Friday the ______ of June.", answer: "15th", alt: ["15"] },
+        { num: 3, type: 'fill', text: "The double room costs £______ per night.", answer: "95" },
+        { num: 4, type: 'fill', text: "The deposit is £______.", answer: "50" },
+        { num: 5, type: 'fill', text: "Car registration: ______.", answer: "KN12XYZ", alt: ["KN 12 XYZ", "K-N-1-2-X-Y-Z"] },
+      ]
+    },
+    {
+      title: "Section 2: Library Tour Talk",
+      script: "Welcome to the Central University Library. I'm Daniel, your guide for today. Let me walk you through the key facilities. The library has four floors. The ground floor is where you'll find the main reception, the cafeteria, and the periodicals section. The first floor contains the general fiction collection, with around 80,000 volumes. On the second floor we have the science and technology section, which is the most popular area among engineering students. The third floor is reserved for postgraduate research and contains rare manuscripts. Opening hours are 8 a.m. to 10 p.m. on weekdays, and 10 a.m. to 6 p.m. on weekends. Each student can borrow up to 12 books at a time, and the loan period is 21 days. Late returns incur a fine of 50 pence per day. Wi-Fi is free for all students; the network name is UNI-LIB-GUEST and the password is changed weekly — check the notice board.",
+      questions: [
+        { num: 6, type: 'fill', text: "The library has ______ floors.", answer: "four", alt: ["4"] },
+        { num: 7, type: 'fill', text: "General fiction collection has ______ volumes.", answer: "80000", alt: ["80,000", "eighty thousand"] },
+        { num: 8, type: 'fill', text: "Maximum books a student can borrow: ______.", answer: "12", alt: ["twelve"] },
+        { num: 9, type: 'fill', text: "Loan period is ______ days.", answer: "21", alt: ["twenty-one", "twenty one"] },
+        { num: 10, type: 'fill', text: "Wi-Fi network name: ______.", answer: "UNI-LIB-GUEST", alt: ["unilibguest", "UNILIB-GUEST"] },
+      ]
+    },
+    {
+      title: "Section 3: Student Discussion on Project",
+      script: "Tutor: So, Maya and James, how is your group project on renewable energy progressing? Maya: We've finished the research phase. We focused on solar power in developing countries. James: Yes, and we found that the cost of solar panels has dropped by about 70 percent in the last decade. Tutor: Excellent. What about your case studies? Maya: We chose three countries — India, Kenya, and Brazil. India has the largest installed capacity at over 70 gigawatts. Tutor: And challenges? James: The main challenge is storage. Without efficient batteries, surplus energy is wasted. Maya: We also looked at government policies. Subsidies in India have been crucial. Tutor: Good. Now, for the presentation, you'll have 15 minutes plus 5 minutes for questions. Please use no more than 10 slides. Maya: When is the deadline? Tutor: The final presentation is on November the 28th. Submit your slides 48 hours before.",
+      questions: [
+        { num: 11, type: 'mcq', text: "What was the focus of their research?", options: ["A. Wind power in Europe", "B. Solar power in developing countries", "C. Hydropower in Asia"], answer: "B" },
+        { num: 12, type: 'fill', text: "Solar panel costs have dropped by ______ percent.", answer: "70", alt: ["seventy"] },
+        { num: 13, type: 'fill', text: "India's installed capacity is over ______ gigawatts.", answer: "70", alt: ["seventy"] },
+        { num: 14, type: 'mcq', text: "What is the main challenge mentioned?", options: ["A. Cost", "B. Storage", "C. Land use"], answer: "B" },
+        { num: 15, type: 'fill', text: "Maximum slides allowed: ______.", answer: "10", alt: ["ten"] },
+      ]
+    },
+    {
+      title: "Section 4: Lecture on Marine Biology",
+      script: "Today's lecture is about coral reefs. Coral reefs cover less than 1 percent of the ocean floor, yet they support around 25 percent of all marine species. The Great Barrier Reef in Australia is the world's largest coral reef system, stretching over 2,300 kilometres. Corals are actually animals, not plants, and they have a symbiotic relationship with algae called zooxanthellae. These algae provide the coral with up to 90 percent of its energy through photosynthesis. However, when ocean temperatures rise even by 1 or 2 degrees Celsius, the coral expels the algae, leading to coral bleaching. Since 1980, around 50 percent of the world's coral reefs have been lost. Conservation efforts include marine protected areas, coral farming, and reducing carbon emissions. Researchers in Florida have successfully grown new coral colonies in just 4 to 7 years, compared to the natural growth rate of decades.",
+      questions: [
+        { num: 16, type: 'fill', text: "Coral reefs cover less than ______ percent of the ocean floor.", answer: "1", alt: ["one"] },
+        { num: 17, type: 'fill', text: "They support ______ percent of marine species.", answer: "25", alt: ["twenty-five", "twenty five"] },
+        { num: 18, type: 'fill', text: "The Great Barrier Reef is over ______ km long.", answer: "2300", alt: ["2,300"] },
+        { num: 19, type: 'fill', text: "Algae provide up to ______ percent of coral's energy.", answer: "90", alt: ["ninety"] },
+        { num: 20, type: 'fill', text: "Since 1980, ______ percent of coral reefs have been lost.", answer: "50", alt: ["fifty"] },
+      ]
+    }
+  ]
+};
+
+// ============================================================
+// READING MODULE DATA
+// ============================================================
+const readingData = {
+  passages: [
+    {
+      title: "Passage 1: The History of Tea",
+      text: `<p>Tea is one of the oldest beverages in the world, with origins traced back to ancient China around 2737 BCE. Legend has it that Emperor Shen Nong discovered tea when leaves from a wild tree blew into his pot of boiling water. Whether myth or fact, tea cultivation became established in China during the Tang Dynasty (618-907 CE), when it transformed from a medicinal herb into a daily beverage.</p>
+      <p>Tea reached Japan in the 9th century through Buddhist monks who had studied in China. The Japanese developed their own tea culture, including the famous tea ceremony, which emphasizes harmony, respect, and tranquility. By the 12th century, tea had become integral to Japanese spiritual practice.</p>
+      <p>Europeans first encountered tea in the 16th century through Portuguese and Dutch traders. England, however, became the most enthusiastic adopter. By the late 17th century, tea had transformed from an exotic luxury to a daily staple in British households. The British East India Company controlled much of the global tea trade until the 19th century, when tea cultivation expanded to British colonies, particularly India and Sri Lanka.</p>
+      <p>Today, tea is the second most consumed beverage in the world after water. Over 3 billion cups are consumed daily across the globe. The largest producers are China, India, Kenya, and Sri Lanka. Modern research has confirmed many of the health benefits long associated with tea, including improved heart health, mental alertness, and antioxidant effects.</p>`,
+      questions: [
+        { num: 1, type: 'tfn', text: "Tea was first discovered around 2737 BCE in China.", answer: "TRUE" },
+        { num: 2, type: 'tfn', text: "Buddhist monks introduced tea to Europe.", answer: "FALSE" },
+        { num: 3, type: 'tfn', text: "Britain was the first European country to adopt tea.", answer: "FALSE" },
+        { num: 4, type: 'tfn', text: "The British government controlled global tea trade in the 19th century.", answer: "FALSE" },
+        { num: 5, type: 'mcq', text: "According to the passage, tea is currently:", options: ["A. The most consumed beverage", "B. Second most consumed after water", "C. Less consumed than coffee"], answer: "B" },
+        { num: 6, type: 'fill', text: "Over ______ billion cups of tea are consumed daily worldwide.", answer: "3", alt: ["three"] },
+        { num: 7, type: 'fill', text: "Tea reached Japan in the ______ century.", answer: "9th", alt: ["ninth", "9"] },
+      ]
+    },
+    {
+      title: "Passage 2: Urban Green Spaces",
+      text: `<p>Urban green spaces — including parks, community gardens, and tree-lined streets — have emerged as critical infrastructure for modern cities. Beyond aesthetic appeal, they offer measurable benefits to public health, environmental quality, and social cohesion.</p>
+      <p>Research from the World Health Organization indicates that residents living within 300 metres of green space report significantly lower stress levels and reduced incidence of cardiovascular disease. A 2019 study in the journal Lancet Planetary Health found that a 10 percent increase in urban tree cover was associated with a 4 percent reduction in heat-related mortality during summer.</p>
+      <p>Environmentally, green spaces moderate urban heat islands — areas where buildings and pavement absorb solar radiation, raising temperatures up to 7 degrees Celsius above surrounding areas. Trees provide shade, release moisture through transpiration, and improve air quality by absorbing carbon dioxide and pollutants. A single mature tree can absorb approximately 22 kilograms of CO2 per year.</p>
+      <p>Despite these benefits, access to green space is unevenly distributed. Studies in major cities including London, New York, and Mumbai have shown that lower-income neighbourhoods typically have less than half the green space of wealthier areas. Urban planners are increasingly focusing on equitable green infrastructure, including pocket parks, green roofs, and street tree initiatives, to address this disparity.</p>
+      <p>Singapore offers a notable example. Through its "City in a Garden" vision, the city-state has integrated greenery into virtually every development project. Today, over 47 percent of Singapore is covered by green space, despite being one of the most densely populated nations in the world.</p>`,
+      questions: [
+        { num: 8, type: 'mcq', text: "Living near green space is linked to:", options: ["A. Higher stress levels", "B. Lower stress and reduced heart disease", "C. Increased noise pollution"], answer: "B" },
+        { num: 9, type: 'fill', text: "A 10% increase in tree cover reduces heat mortality by ______ percent.", answer: "4", alt: ["four"] },
+        { num: 10, type: 'fill', text: "A mature tree absorbs about ______ kg of CO2 per year.", answer: "22", alt: ["twenty-two"] },
+        { num: 11, type: 'tfn', text: "Lower-income neighbourhoods have more green space than wealthy ones.", answer: "FALSE" },
+        { num: 12, type: 'fill', text: "Singapore's green coverage is over ______ percent.", answer: "47", alt: ["forty-seven"] },
+        { num: 13, type: 'tfn', text: "Urban heat islands can be 7°C hotter than surrounding areas.", answer: "TRUE" },
+        { num: 14, type: 'mcq', text: "Singapore's vision is called:", options: ["A. Garden City", "B. City in a Garden", "C. Green Singapore"], answer: "B" },
+      ]
+    },
+    {
+      title: "Passage 3: Artificial Intelligence in Medicine",
+      text: `<p>Artificial intelligence (AI) is transforming medical diagnosis and treatment in ways that were unimaginable a decade ago. From radiology to drug discovery, AI systems are demonstrating capabilities that complement — and in some cases exceed — those of human specialists.</p>
+      <p>One of the most mature applications is in medical imaging. Deep learning algorithms trained on millions of X-rays, MRI scans, and CT images can now detect early signs of cancer, fractures, and neurological disorders with remarkable accuracy. A landmark study published in Nature in 2020 reported that an AI system developed by Google Health detected breast cancer in mammograms with a 5.7 percent reduction in false positives compared to expert radiologists.</p>
+      <p>AI is also accelerating drug discovery, a process that traditionally takes 10 to 15 years and costs over 2 billion dollars per approved drug. By analysing molecular structures and predicting which compounds are likely to bind with disease targets, AI can shortlist promising candidates in months rather than years. During the COVID-19 pandemic, AI tools helped identify potential antiviral compounds within weeks of the virus being sequenced.</p>
+      <p>However, challenges remain. AI systems can perpetuate biases present in their training data, leading to less accurate diagnoses for underrepresented populations. There are also concerns about transparency — the so-called "black box" problem, where even developers cannot fully explain why an AI reached a particular conclusion. Regulatory frameworks are still evolving, and most countries require human physicians to review AI-generated recommendations before they affect patient care.</p>
+      <p>Despite these limitations, the trajectory is clear. By 2030, the global AI healthcare market is projected to exceed 180 billion dollars, with applications spanning diagnostics, personalized treatment, robotic surgery, and predictive analytics for hospital management.</p>`,
+      questions: [
+        { num: 15, type: 'fill', text: "Google Health's AI reduced false positives by ______ percent.", answer: "5.7", alt: ["5.7%"] },
+        { num: 16, type: 'mcq', text: "Traditional drug discovery takes:", options: ["A. 5 to 10 years", "B. 10 to 15 years", "C. 20 years"], answer: "B" },
+        { num: 17, type: 'fill', text: "Average cost per approved drug: $______ billion.", answer: "2", alt: ["two"] },
+        { num: 18, type: 'tfn', text: "AI can predict which compounds bind to disease targets.", answer: "TRUE" },
+        { num: 19, type: 'mcq', text: "The 'black box' problem refers to:", options: ["A. Hardware failures", "B. Lack of transparency in AI reasoning", "C. Data storage issues"], answer: "B" },
+        { num: 20, type: 'tfn', text: "Most countries allow AI to make final medical decisions without human review.", answer: "FALSE" },
+        { num: 21, type: 'fill', text: "AI healthcare market projected at $______ billion by 2030.", answer: "180" },
+      ]
+    }
+  ]
+};
+
+// ============================================================
+// WRITING MODULE DATA
+// ============================================================
+const writingData = {
+  task1: {
+    title: "Writing Task 1 (20 minutes, minimum 150 words)",
+    prompt: `<p><strong>The chart below shows the percentage of households with internet access in four countries between 2010 and 2024.</strong></p>
+    <p style="font-family: monospace; background: white; padding: 12px; border-radius: 4px; margin: 12px 0; font-size: 13px;">
+       Country    | 2010 | 2015 | 2020 | 2024<br>
+       USA        |  72% |  85% |  92% |  95%<br>
+       India      |  10% |  27% |  55% |  78%<br>
+       Brazil     |  35% |  58% |  75% |  86%<br>
+       Kenya      |   5% |  18% |  41% |  68%
+    </p>
+    <p><strong>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</strong></p>
+    <p class="small">Write at least 150 words. You should spend about 20 minutes on this task.</p>`
+  },
+  task2: {
+    title: "Writing Task 2 (40 minutes, minimum 250 words)",
+    prompt: `<p><strong>Some people believe that learning a foreign language at primary school is more beneficial than learning at secondary school. Others disagree.</strong></p>
+    <p><strong>Discuss both views and give your own opinion.</strong></p>
+    <p class="small">Write at least 250 words. You should spend about 40 minutes on this task. Give reasons for your answer and include relevant examples from your own knowledge or experience.</p>`
+  }
+};
+
+// ============================================================
+// SPEAKING MODULE DATA
+// ============================================================
+const speakingData = {
+  parts: [
+    {
+      partNum: "Part 1",
+      title: "Introduction & Interview (4-5 minutes)",
+      instruction: "Answer these general questions about yourself. Speak for 20-40 seconds per answer.",
+      questions: [
+        "Let's talk about your hometown. Where are you from?",
+        "What do you like most about your hometown?",
+        "What kind of work do you do, or what are you studying?",
+        "Do you enjoy your job or studies? Why or why not?",
+        "What do you usually do in your free time?",
+        "Do you prefer spending time alone or with friends? Why?"
+      ]
+    },
+    {
+      partNum: "Part 2",
+      title: "Long Turn — Cue Card (3-4 minutes)",
+      instruction: "You have 1 minute to prepare. Then speak for 1-2 minutes about the topic on the card.",
+      cueCard: {
+        topic: "Describe a place you have visited that left a strong impression on you.",
+        points: [
+          "Where the place is",
+          "When you visited it",
+          "What you did there",
+          "And explain why it left a strong impression on you"
+        ]
+      }
+    },
+    {
+      partNum: "Part 3",
+      title: "Discussion (4-5 minutes)",
+      instruction: "Discuss these abstract questions related to travel and culture. Speak for 30-60 seconds per answer.",
+      questions: [
+        "Why do you think people enjoy travelling to new places?",
+        "How has tourism changed in your country over the past 20 years?",
+        "Do you think tourism has more positive or negative effects on local communities?",
+        "Should governments do more to protect historical sites? Why?",
+        "How might travel change in the future, with new technologies?"
+      ]
+    }
+  ]
+};
+
+// ============================================================
+// MODULE TIMES (in minutes)
+// ============================================================
+const moduleTimes = { listening: 60, reading: 60, writing: 60, speaking: 45 };
+
+// ============================================================
+// SCREEN SWITCHING
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('#screen-home, #screen-test, #screen-results').forEach(el => el.classList.add('hidden'));
+  document.getElementById('screen-' + id).classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+function startModule(name) {
+  state.currentModule = name;
+  state.timerSeconds = moduleTimes[name] * 60;
+  startTimer();
+
+  if (name === 'listening') renderListening();
+  else if (name === 'reading') renderReading();
+  else if (name === 'writing') renderWriting();
+  else if (name === 'speaking') renderSpeaking();
+
+  showScreen('test');
+}
+
+function exitToHome() {
+  if (confirm('Save your answers and return to home? You can resume this module later.')) {
+    stopTimer();
+    stopAllAudio();
+    showScreen('home');
+    updateHomeProgress();
+  }
+}
+
+function updateHomeProgress() {
+  let count = 0;
+  Object.keys(state.completed).forEach(k => {
+    if (state.completed[k]) {
+      count++;
+      const card = document.getElementById('card-' + k);
+      if (card) card.classList.add('completed');
+    }
+  });
+  if (count > 0) {
+    document.getElementById('overallProgress').classList.remove('hidden');
+    document.getElementById('completedCount').textContent = count;
+  }
+  document.getElementById('progressFill').style.width = (count * 25) + '%';
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer() {
+  stopTimer();
+  updateTimerDisplay();
+  state.timerInterval = setInterval(() => {
+    state.timerSeconds--;
+    if (state.timerSeconds <= 0) {
+      stopTimer();
+      alert("Time is up! Your answers will now be submitted.");
+      submitModule();
+      return;
+    }
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function stopTimer() {
+  if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(state.timerSeconds / 60);
+  const secs = state.timerSeconds % 60;
+  const display = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  const t = document.getElementById('globalTimer');
+  t.textContent = display;
+  if (state.timerSeconds < 300) t.classList.add('warning'); else t.classList.remove('warning');
+}
+
+// ============================================================
+// LISTENING RENDER
+// ============================================================
+function renderListening() {
+  document.getElementById('testSectionName').textContent = 'MODULE 1';
+  document.getElementById('testTitle').textContent = 'Listening';
+  const body = document.getElementById('testBody');
+  let html = `<div class="info-box"><strong>Instructions:</strong> Listen to each section and answer the questions. You can replay each audio section. The phone will read the audio aloud — make sure your volume is on.</div>`;
+
+  listeningData.sections.forEach((sec, idx) => {
+    html += `<div class="question-block">
+      <h3 style="color:#1a3a5c; margin-bottom:10px; font-size:18px;">${sec.title}</h3>
+      <div class="audio-player">
+        <div class="audio-status" id="audio-status-${idx}">READY TO PLAY</div>
+        <div class="audio-controls">
+          <button class="audio-btn play" onclick="playSection(${idx})" id="play-btn-${idx}">▶</button>
+          <button class="audio-btn" onclick="stopAllAudio()">■</button>
+        </div>
+        <div class="audio-progress"><div class="audio-progress-fill" id="audio-progress-${idx}"></div></div>
+        <button class="audio-script-toggle" onclick="toggleScript(${idx})">Show Transcript</button>
+        <div class="audio-script" id="script-${idx}">${sec.script}</div>
+      </div>`;
+    sec.questions.forEach(q => {
+      html += renderQuestion(q, 'listening');
+    });
+    html += `</div>`;
+  });
+
+  body.innerHTML = html;
+  attachInputListeners('listening');
+}
+
+function playSection(idx) {
+  stopAllAudio();
+  if (!('speechSynthesis' in window)) {
+    alert('Your browser does not support speech. Please use Chrome on Android.');
+    return;
+  }
+  const sec = listeningData.sections[idx];
+  const utterance = new SpeechSynthesisUtterance(sec.script);
+  utterance.rate = 0.9;
+  utterance.pitch = 1.0;
+  utterance.lang = 'en-GB';
+  state.speechUtterance = utterance;
+
+  const statusEl = document.getElementById(`audio-status-${idx}`);
+  const progressEl = document.getElementById(`audio-progress-${idx}`);
+  const btnEl = document.getElementById(`play-btn-${idx}`);
+
+  statusEl.textContent = 'PLAYING...';
+  btnEl.textContent = '⏸';
+
+  const totalLen = sec.script.length;
+  let charsSpoken = 0;
+  utterance.onboundary = (e) => {
+    charsSpoken = e.charIndex;
+    progressEl.style.width = (charsSpoken / totalLen * 100) + '%';
+  };
+  utterance.onend = () => {
+    statusEl.textContent = 'COMPLETE';
+    btnEl.textContent = '▶';
+    progressEl.style.width = '100%';
+  };
+  utterance.onerror = () => {
+    statusEl.textContent = 'ERROR — try transcript';
+    btnEl.textContent = '▶';
+  };
+  speechSynthesis.speak(utterance);
+}
+
+function stopAllAudio() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  document.querySelectorAll('[id^="audio-status-"]').forEach(el => el.textContent = 'READY TO PLAY');
+  document.querySelectorAll('[id^="play-btn-"]').forEach(el => el.textContent = '▶');
+}
+
+function toggleScript(idx) {
+  document.getElementById(`script-${idx}`).classList.toggle('show');
+}
+
+// ============================================================
+// READING RENDER
+// ============================================================
+function renderReading() {
+  document.getElementById('testSectionName').textContent = 'MODULE 2';
+  document.getElementById('testTitle').textContent = 'Reading';
+  const body = document.getElementById('testBody');
+  let html = `<div class="info-box"><strong>Instructions:</strong> Read each passage carefully and answer the questions below it. You have 60 minutes total.</div>`;
+
+  readingData.passages.forEach((p, idx) => {
+    html += `<div class="question-block">
+      <h3 style="color:#1a3a5c; margin-bottom:10px; font-size:18px;">${p.title}</h3>
+      <div class="passage">${p.text}</div>`;
+    p.questions.forEach(q => {
+      html += renderQuestion(q, 'reading');
+    });
+    html += `</div>`;
+  });
+
+  body.innerHTML = html;
+  attachInputListeners('reading');
+}
+
+// ============================================================
+// QUESTION RENDERER (shared by listening and reading)
+// ============================================================
+function renderQuestion(q, module) {
+  const inputId = `${module}-q-${q.num}`;
+  let html = `<div class="question-text"><span class="question-num">${q.num}</span><div class="question-text-content">${q.text}</div></div>`;
+
+  if (q.type === 'fill') {
+    html += `<input type="text" class="text-input" id="${inputId}" placeholder="Type your answer..." autocomplete="off">`;
+  } else if (q.type === 'mcq') {
+    html += '<div class="options">';
+    q.options.forEach((opt, i) => {
+      const letter = opt.charAt(0);
+      html += `<label class="option" onclick="selectOption(this, '${inputId}', '${letter}')">
+        <input type="radio" name="${inputId}" value="${letter}">
+        <div class="option-text">${opt}</div>
+      </label>`;
+    });
+    html += '</div>';
+  } else if (q.type === 'tfn') {
+    html += '<div class="options">';
+    ['TRUE', 'FALSE', 'NOT GIVEN'].forEach(opt => {
+      html += `<label class="option" onclick="selectOption(this, '${inputId}', '${opt}')">
+        <input type="radio" name="${inputId}" value="${opt}">
+        <div class="option-text">${opt}</div>
+      </label>`;
+    });
+    html += '</div>';
+  }
+  return html;
+}
+
+function selectOption(el, inputId, value) {
+  const parent = el.parentElement;
+  parent.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+  // Save
+  const module = inputId.split('-')[0];
+  const qnum = inputId.split('-')[2];
+  state.answers[module][qnum] = value;
+}
+
+function attachInputListeners(module) {
+  document.querySelectorAll(`input.text-input[id^="${module}-q-"]`).forEach(input => {
+    input.addEventListener('input', e => {
+      const qnum = e.target.id.split('-')[2];
+      state.answers[module][qnum] = e.target.value.trim();
+    });
+  });
+}
+
+// ============================================================
+// WRITING RENDER
+// ============================================================
+function renderWriting() {
+  document.getElementById('testSectionName').textContent = 'MODULE 3';
+  document.getElementById('testTitle').textContent = 'Writing';
+  const body = document.getElementById('testBody');
+
+  const html = `<div class="info-box"><strong>Instructions:</strong> Complete both writing tasks. Spend 20 minutes on Task 1 and 40 minutes on Task 2. Word count is shown below each box.</div>
+
+  <div class="question-block">
+    <h3 style="color:#1a3a5c; margin-bottom:10px; font-size:18px;">${writingData.task1.title}</h3>
+    <div class="writing-task">${writingData.task1.prompt}</div>
+    <textarea class="text-area" id="writing-task1" placeholder="Write your response here. Aim for at least 150 words..."></textarea>
+    <div class="word-counter" id="counter-task1">0 words</div>
+  </div>
+
+  <div class="question-block">
+    <h3 style="color:#1a3a5c; margin-bottom:10px; font-size:18px;">${writingData.task2.title}</h3>
+    <div class="writing-task">${writingData.task2.prompt}</div>
+    <textarea class="text-area" id="writing-task2" placeholder="Write your essay here. Aim for at least 250 words..." style="min-height:280px;"></textarea>
+    <div class="word-counter" id="counter-task2">0 words</div>
+  </div>`;
+
+  body.innerHTML = html;
+  ['task1', 'task2'].forEach(t => {
+    const ta = document.getElementById('writing-' + t);
+    const counter = document.getElementById('counter-' + t);
+    const min = t === 'task1' ? 150 : 250;
+    ta.addEventListener('input', () => {
+      const words = ta.value.trim().split(/\s+/).filter(Boolean).length;
+      counter.textContent = `${words} words (min ${min})`;
+      counter.className = 'word-counter ' + (words < min ? 'low' : 'good');
+      state.answers.writing[t] = ta.value;
+    });
+  });
+}
+
+// ============================================================
+// SPEAKING RENDER
+// ============================================================
+function renderSpeaking() {
+  document.getElementById('testSectionName').textContent = 'MODULE 4';
+  document.getElementById('testTitle').textContent = 'Speaking';
+  const body = document.getElementById('testBody');
+
+  let html = `<div class="info-box"><strong>Instructions:</strong> Tap the microphone to record your spoken answer. Your speech will be transcribed so you can review your responses. <strong>Microphone access required.</strong></div>`;
+
+  speakingData.parts.forEach((part, idx) => {
+    html += `<div class="speaking-prompt">
+      <div class="speaking-part-label">${part.partNum}</div>
+      <h3 style="color:#1a3a5c; font-size:18px; margin-bottom:6px;">${part.title}</h3>
+      <p class="small" style="margin-bottom:14px;">${part.instruction}</p>`;
+
+    if (part.cueCard) {
+      html += `<div class="speaking-cue-card">
+        <strong>${part.cueCard.topic}</strong>
+        <p style="margin-top:8px;">You should say:</p>
+        <ul>${part.cueCard.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+      <button class="mic-btn" id="mic-${idx}-cue" onclick="toggleRecording('${idx}-cue')">🎤</button>
+      <div class="mic-status" id="mic-status-${idx}-cue">Tap to record (1-2 min)</div>
+      <div class="transcript" id="transcript-${idx}-cue"></div>`;
+    } else {
+      part.questions.forEach((q, qi) => {
+        html += `<div class="speaking-question" style="border-top:1px solid #e8d5a0; padding-top:14px; margin-top:14px;">
+          <strong>Q${qi + 1}.</strong> ${q}
+        </div>
+        <button class="mic-btn" id="mic-${idx}-${qi}" onclick="toggleRecording('${idx}-${qi}')">🎤</button>
+        <div class="mic-status" id="mic-status-${idx}-${qi}">Tap to record</div>
+        <div class="transcript" id="transcript-${idx}-${qi}"></div>`;
+      });
+    }
+    html += `</div>`;
+  });
+
+  body.innerHTML = html;
+}
+
+function toggleRecording(id) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    alert('Speech recognition not supported. Please use Chrome on Android.');
+    return;
+  }
+
+  const btn = document.getElementById('mic-' + id);
+  const statusEl = document.getElementById('mic-status-' + id);
+  const transcriptEl = document.getElementById('transcript-' + id);
+
+  if (state.isRecording) {
+    state.recognition.stop();
+    state.isRecording = false;
+    btn.classList.remove('recording');
+    statusEl.textContent = 'Recording stopped';
+    return;
+  }
+
+  const recognition = new SpeechRec();
+  recognition.lang = 'en-US';
+  recognition.continuous = true;
+  recognition.interimResults = true;
+
+  let finalText = '';
+  recognition.onresult = (event) => {
+    let interim = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const transcript = event.results[i][0].transcript;
+      if (event.results[i].isFinal) finalText += transcript + ' ';
+      else interim += transcript;
+    }
+    transcriptEl.classList.add('show');
+    transcriptEl.innerHTML = `<strong>Your answer:</strong> ${finalText} <em style="color:#999;">${interim}</em>`;
+    state.answers.speaking[id] = finalText.trim();
+  };
+  recognition.onerror = (e) => {
+    statusEl.textContent = 'Error: ' + e.error + ' — tap again to retry';
+    state.isRecording = false;
+    btn.classList.remove('recording');
+  };
+  recognition.onend = () => {
+    if (state.isRecording) {
+      // Auto-restart for continuous capture
+      try { recognition.start(); } catch(e) {}
+    } else {
+      btn.classList.remove('recording');
+      if (finalText) statusEl.textContent = 'Recording saved. Tap to record again.';
+    }
+  };
+
+  state.recognition = recognition;
+  state.isRecording = true;
+  btn.classList.add('recording');
+  statusEl.textContent = 'Recording... tap again to stop';
+  transcriptEl.classList.add('show');
+  transcriptEl.innerHTML = '<em style="color:#999;">Listening...</em>';
+  recognition.start();
+}
+
+// ============================================================
+// SUBMIT & SCORING
+// ============================================================
+function submitModule() {
+  if (!confirm('Submit this module? You cannot change answers after submission.')) return;
+  stopTimer();
+  stopAllAudio();
+  if (state.recognition && state.isRecording) {
+    state.recognition.stop();
+    state.isRecording = false;
+  }
+
+  const module = state.currentModule;
+  state.completed[module] = true;
+
+  if (module === 'listening' || module === 'reading') {
+    state.scores[module] = scoreObjective(module);
+  } else if (module === 'writing') {
+    state.scores[module] = analyzeWriting();
+  } else if (module === 'speaking') {
+    state.scores[module] = analyzeSpeaking();
+  }
+
+  showResults(module);
+}
+
+function scoreObjective(module) {
+  const data = module === 'listening' ? listeningData.sections : readingData.passages;
+  let correct = 0, total = 0;
+  const review = [];
+
+  data.forEach(section => {
+    section.questions.forEach(q => {
+      total++;
+      const userAns = (state.answers[module][q.num] || '').toString().trim();
+      const userLower = userAns.toLowerCase();
+      const correctAns = q.answer.toString().toLowerCase();
+      const alts = (q.alt || []).map(a => a.toString().toLowerCase());
+
+      const isCorrect = userLower === correctAns || alts.includes(userLower);
+      if (isCorrect) correct++;
+      review.push({
+        num: q.num,
+        text: q.text,
+        userAns: userAns || '(no answer)',
+        correctAns: q.answer,
+        isCorrect
+      });
+    });
+  });
+
+  return { correct, total, review, band: rawToBand(correct, total) };
+}
+
+function rawToBand(correct, total) {
+  // Approximate IELTS band conversion (out of 40)
+  const ratio = correct / total;
+  if (ratio >= 0.97) return 9.0;
+  if (ratio >= 0.92) return 8.5;
+  if (ratio >= 0.87) return 8.0;
+  if (ratio >= 0.80) return 7.5;
+  if (ratio >= 0.75) return 7.0;
+  if (ratio >= 0.65) return 6.5;
+  if (ratio >= 0.57) return 6.0;
+  if (ratio >= 0.45) return 5.5;
+  if (ratio >= 0.37) return 5.0;
+  if (ratio >= 0.30) return 4.5;
+  if (ratio >= 0.22) return 4.0;
+  return 3.5;
+}
+
+function analyzeWriting() {
+  const t1 = (state.answers.writing.task1 || '').trim();
+  const t2 = (state.answers.writing.task2 || '').trim();
+  const w1 = t1 ? t1.split(/\s+/).filter(Boolean).length : 0;
+  const w2 = t2 ? t2.split(/\s+/).filter(Boolean).length : 0;
+
+  // Simple heuristics for self-feedback (not a real band score)
+  const feedback1 = generateWritingFeedback(t1, w1, 150, 'Task 1');
+  const feedback2 = generateWritingFeedback(t2, w2, 250, 'Task 2');
+
+  return { task1: { text: t1, words: w1, feedback: feedback1 }, task2: { text: t2, words: w2, feedback: feedback2 } };
+}
+
+function generateWritingFeedback(text, words, min, taskName) {
+  const fb = [];
+  if (words === 0) return ['You did not write anything for ' + taskName + '. The task requires at least ' + min + ' words.'];
+  if (words < min) fb.push(`Below the minimum word count (${words}/${min}). In a real exam, this would result in a band penalty.`);
+  else fb.push(`Word count met: ${words} words (min ${min}). ✓`);
+
+  const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
+  const avgSentenceLen = sentences.length > 0 ? words / sentences.length : 0;
+  if (avgSentenceLen > 25) fb.push('Your sentences are quite long on average. Consider varying sentence length for clarity.');
+  else if (avgSentenceLen < 8) fb.push('Sentences are short. Try combining ideas using complex structures (although, despite, while...).');
+  else fb.push('Good variation in sentence length.');
+
+  // Check linking words
+  const linkers = ['however', 'therefore', 'moreover', 'furthermore', 'in addition', 'on the other hand', 'consequently', 'although', 'despite', 'while'];
+  const foundLinkers = linkers.filter(l => text.toLowerCase().includes(l));
+  if (foundLinkers.length === 0) fb.push('No linking words detected. Add connectors like "however", "therefore", "moreover" to improve cohesion.');
+  else fb.push(`Linking words used: ${foundLinkers.length} (${foundLinkers.slice(0,3).join(', ')}...). ✓`);
+
+  // Vocabulary diversity (rough)
+  const tokens = text.toLowerCase().match(/\b[a-z]+\b/g) || [];
+  const uniqueRatio = tokens.length > 0 ? new Set(tokens).size / tokens.length : 0;
+  if (uniqueRatio > 0.55) fb.push('Good vocabulary range — diverse word choice.');
+  else if (uniqueRatio > 0.40) fb.push('Moderate vocabulary range. Try to vary word choice more.');
+  else fb.push('Vocabulary is repetitive. Use synonyms and a wider range of expressions.');
+
+  fb.push('NOTE: Real IELTS Writing is graded by examiners on Task Achievement, Coherence, Lexical Resource, and Grammar. Use this as a self-check only.');
+  return fb;
+}
+
+function analyzeSpeaking() {
+  const recordings = state.answers.speaking;
+  const ids = Object.keys(recordings);
+  const totalWords = ids.reduce((sum, id) => {
+    const text = recordings[id] || '';
+    return sum + (text.trim().split(/\s+/).filter(Boolean).length);
+  }, 0);
+
+  const fb = [];
+  if (ids.length === 0) {
+    fb.push('No recordings were made. Practice speaking responses out loud to all questions.');
+    return { recordings, totalWords, feedback: fb, count: 0 };
+  }
+  fb.push(`You recorded ${ids.length} answer(s) — total ~${totalWords} words spoken.`);
+  if (totalWords < 200) fb.push('Speak more! Aim for 30-60 seconds per Part 1 question and 1-2 minutes for Part 2.');
+  else fb.push('Good output. ✓');
+
+  fb.push('REVIEW TIP: Read your transcribed answers below. Check for:');
+  fb.push('• Did you fully answer the question?');
+  fb.push('• Did you use a range of vocabulary, or repeat the same words?');
+  fb.push('• Did you use linking words (because, although, furthermore)?');
+  fb.push('• Did you give examples or details?');
+  fb.push('NOTE: Real IELTS Speaking requires fluency, pronunciation, and grammar — best practiced with a teacher or partner.');
+
+  return { recordings, totalWords, feedback: fb, count: ids.length };
+}
+
+// ============================================================
+// RESULTS DISPLAY
+// ============================================================
+function showResults(module) {
+  const body = document.getElementById('resultsBody');
+  let html = `<div class="test-header"><div class="test-section-name">RESULTS</div><div class="test-title">${module.charAt(0).toUpperCase() + module.slice(1)} Module</div></div>`;
+
+  if (module === 'listening' || module === 'reading') {
+    const score = state.scores[module];
+    html += `<div class="score-card">
+      <div class="score-big">${score.band.toFixed(1)}</div>
+      <div class="score-label">Estimated Band Score</div>
+      <div class="score-out-of">${score.correct} / ${score.total} correct</div>
+    </div>
+    <h3 style="color:#1a3a5c; margin-bottom:12px;">Question Review</h3>`;
+    score.review.forEach(r => {
+      html += `<div class="review-item ${r.isCorrect ? '' : 'wrong'}">
+        <div class="review-q"><strong>Q${r.num}.</strong> ${r.text}</div>
+        <div class="review-answer">
+          Your answer: <span class="${r.isCorrect ? 'review-correct' : 'review-wrong'}">${r.userAns}</span>
+          ${!r.isCorrect ? `<br>Correct answer: <span class="review-correct">${r.correctAns}</span>` : ''}
+        </div>
+      </div>`;
+    });
+  } else if (module === 'writing') {
+    const w = state.scores.writing;
+    html += `<div class="score-card">
+      <div class="score-big">${w.task1.words + w.task2.words}</div>
+      <div class="score-label">Total Words Written</div>
+      <div class="score-out-of">Task 1: ${w.task1.words} | Task 2: ${w.task2.words}</div>
+    </div>
+    <h3 style="color:#1a3a5c; margin-bottom:12px;">Task 1 Feedback</h3>
+    <div class="question-block">${w.task1.feedback.map(f => `<p style="margin-bottom:6px;">• ${f}</p>`).join('')}</div>
+    <h3 style="color:#1a3a5c; margin-bottom:12px; margin-top:16px;">Task 2 Feedback</h3>
+    <div class="question-block">${w.task2.feedback.map(f => `<p style="margin-bottom:6px;">• ${f}</p>`).join('')}</div>`;
+  } else if (module === 'speaking') {
+    const s = state.scores.speaking;
+    html += `<div class="score-card">
+      <div class="score-big">${s.count}</div>
+      <div class="score-label">Answers Recorded</div>
+      <div class="score-out-of">~${s.totalWords} words spoken</div>
+    </div>
+    <h3 style="color:#1a3a5c; margin-bottom:12px;">Self-Review Checklist</h3>
+    <div class="question-block">${s.feedback.map(f => `<p style="margin-bottom:6px;">• ${f}</p>`).join('')}</div>`;
+    if (s.count > 0) {
+      html += `<h3 style="color:#1a3a5c; margin-bottom:12px; margin-top:16px;">Your Transcribed Answers</h3>`;
+      Object.keys(s.recordings).forEach(id => {
+        if (s.recordings[id]) {
+          html += `<div class="review-item"><div class="review-q"><strong>Recording ${id}:</strong></div><div style="font-size:14px;">${s.recordings[id]}</div></div>`;
+        }
+      });
+    }
+  }
+
+  html += `<div class="btn-row mt-20"><button class="btn btn-primary" onclick="returnToHome()">Back to Modules</button></div>`;
+  body.innerHTML = html;
+  showScreen('results');
+}
+
+function returnToHome() {
+  showScreen('home');
+  updateHomeProgress();
+  if (Object.values(state.completed).every(v => v)) {
+    setTimeout(showFinalSummary, 400);
+  }
+}
+
+function showFinalSummary() {
+  alert('Congratulations! You have completed all 4 modules of the IELTS practice test.\n\nReview your individual module results to identify areas for improvement.');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  showScreen('home');
+});
+</script>
+
+</body>
+</html>
